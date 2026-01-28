@@ -1,0 +1,136 @@
+<!-- signin page -->
+<?php
+session_start();
+$page_title = 'Sign In | SPS - BMS'
+?>
+<!DOCTYPE html>
+<html lang="en" data-layout="horizontal" data-layout-style="detached" data-sidebar="light" data-topbar="dark" data-sidebar-size="lg" data-layout-mode="light" data-layout-width="fluid" data-layout-position="fixed">
+    <head>
+        
+        <meta charset="utf-8">
+        <title><?php echo $page_title; ?></title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta content="Premium Multipurpose Admin &amp; Dashboard Template" name="description">
+        <meta content="Themesbrand" name="author">
+        <!-- App favicon -->
+        <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+        <!-- Layout config Js -->
+        <script src="assets/js/layout.js"></script>
+        <!-- Bootstrap Css -->
+        <link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+        <!-- Icons Css -->
+        <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css">
+        <!-- App Css-->
+        <link href="assets/css/app.min.css" rel="stylesheet" type="text/css">
+        <!-- custom Css-->
+        <link href="assets/css/custom.min.css" rel="stylesheet" type="text/css">
+    </head>
+
+<body>
+    <div class="auth-page-wrapper pt-5">
+        <!-- auth page bg -->
+        <div class="auth-one-bg-position auth-one-bg" id="auth-particles">
+            <div class="bg-overlay"></div>
+
+            <div class="shape">
+                <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink"
+                    viewBox="0 0 1440 120">
+                    <path d="M 0,36 C 144,53.6 432,123.2 720,124 C 1008,124.8 1296,56.8 1440,40L1440 140L0 140z"></path>
+                </svg>
+            </div>
+            <canvas class="particles-js-canvas-el" width="1345" height="380"
+                style="width: 100%; height: 100%;"></canvas>
+        </div>
+
+        <!-- auth page content -->
+        <div class="auth-page-content">
+            <div class="container">
+
+
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6 col-xl-5">
+                        <div class="card mt-4">
+
+                            <div class="card-body p-4">
+                                <div class="text-center mt-1">
+                                    <img class="mb-2" src="https://spsnet.com/bms-beta/assets/images/logo-light.png"
+                                        alt="logo">
+                                    <h5 class="text-primary">Welcome Back !</h5>
+                                    <p class="text-muted">Sign in to continue</p>
+                                </div>
+                                <div class="p-2 mt-4">
+
+                                    <?php
+                                    if (isset($_SESSION['login_error'])) {
+                                        echo '<div class="alert alert-danger alert-dismissible fade show" role="alert">';
+                                        echo '<span>' . htmlspecialchars($_SESSION['login_error']) . '</span>';
+                                        echo ' <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
+                                        echo '</div>';
+                                        unset($_SESSION['login_error']);
+                                    }
+                                    ?>
+                                    <form action="user_verify.php" method="POST">
+
+                                        <div class="mb-3">
+                                            <label for="username" class="form-label">Username</label>
+                                            <input type="text" class="form-control" id="username"
+                                                placeholder="Enter username" name="username">
+                                        </div>
+
+                                        <div class="mb-3">
+
+                                            <label class="form-label" for="password-input">Password</label>
+                                            <div class="position-relative auth-pass-inputgroup mb-3">
+                                                <input type="password" class="form-control pe-5"
+                                                    placeholder="Enter password" id="password-input" name="password">
+                                                <button
+                                                    class="btn btn-link position-absolute end-0 top-0 text-decoration-none text-muted"
+                                                    type="button" id="password-addon"><i
+                                                        class="ri-eye-fill align-middle"></i></button>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value=""
+                                                id="auth-remember-check">
+                                            <label class="form-check-label" for="auth-remember-check">Remember
+                                                me</label>
+                                        </div>
+
+                                        <div class="mt-4">
+                                            <button class="btn btn-info w-100" type="submit">Sign In</button>
+                                        </div>
+
+                                        <div class="mt-4 text-center">
+                                            <p>Login to BMS using any of the following credentials</p>
+                                        </div>
+                                        <ul>
+                                            <li class="mb-3">
+                                                <p class="m-2">BMS Standard Login</p>
+                                            </li>
+                                            <li class="mb-3">
+                                                <p class="m-2">SPS TimeLive Credentials</p>
+                                            </li>
+                                        </ul>
+                                    </form>
+                                </div>
+                            </div>
+                            <!-- end card body -->
+                        </div>
+                        <!-- end card -->
+                    </div>
+                </div>
+                <!-- end row -->
+            </div>
+            <!-- end container -->
+        </div>
+        <!-- end auth page content -->
+
+        <!-- footer -->
+        <?php
+        include './includes/footer.php';
+        ?>
+</body>
+
+</html>
